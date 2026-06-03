@@ -55,16 +55,24 @@ function checkConnection(options = {}) {
 
 		if (useTls) {
 			client = tls.connect(connectOptions, () => {
-				done(null, { host, port, protocol: "tls" });
+				setTimeout(() => done(null, { host, port, protocol: "tls" }), 500);
 			});
 		} else {
 			client = net.connect(connectOptions, () => {
-				done(null, { host, port, protocol: "tcp" });
+				setTimeout(() => done(null, { host, port, protocol: "tcp" }), 500);
 			});
 		}
 
 		client.on("error", (err) => {
 			done(err);
+		});
+
+		client.on("end", () => {
+			done(new Error("Connection closed by remote host"));
+		});
+
+		client.on("close", () => {
+			done(new Error("Connection closed"));
 		});
 
 		client.setTimeout(timeout, () => {

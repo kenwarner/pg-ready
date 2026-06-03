@@ -17,9 +17,7 @@ function getFreePort() {
 test("pg-ready connection checks", async (t) => {
 	await t.test("Scenario A: succeeds for active TCP connection", async () => {
 		const port = await getFreePort();
-		const server = net.createServer((socket) => {
-			socket.end();
-		});
+		const server = net.createServer(() => {});
 
 		await new Promise((resolve) => server.listen(port, "127.0.0.1", resolve));
 
@@ -106,7 +104,7 @@ test("pg-ready connection checks", async (t) => {
 					host: "database.lvh.me",
 					port: 5432,
 					ssl: "true",
-					timeout: 1000,
+					timeout: 2000,
 				});
 
 				assert.strictEqual(tlsCalled, true);
@@ -138,7 +136,7 @@ test("pg-ready connection checks", async (t) => {
 					host: "127.0.0.1",
 					port: 5432,
 					ssl: "true",
-					timeout: 1000,
+					timeout: 2000,
 				});
 
 				assert.strictEqual(passedOptions.host, "127.0.0.1");
