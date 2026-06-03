@@ -1,0 +1,33 @@
+{
+	"name": "@kenwarner/pg-ready",
+	"version": "1.0.0",
+	"description": "A lightweight database health check probe that verifies TCP/TLS connectivity from the host.",
+	"publishConfig": {
+		"access": "public"
+	},
+	"main": "index.js",
+	"bin": {
+		"pg-ready": "./bin/pg-ready.js"
+	},
+	"files": [
+		"bin",
+		"index.js"
+	],
+	"scripts": {
+		"test": "node --test test.js"
+	},
+	"engines": {
+		"node": ">=18"
+	},
+	"keywords": [
+		"postgres",
+		"healthcheck",
+		"pg_isready",
+		"tls",
+		"tcp",
+		"db",
+		"ready"
+	],
+	"author": "Ken Warner",
+	"license": "MIT"
+}
